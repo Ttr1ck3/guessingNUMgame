@@ -22,6 +22,8 @@ document.addEventListener("DOMContentLoaded", function() {
        initGame();
        hintbox.textContent = "";
        guessedNumber.innerHTML = "";
+       guessInput.disabled = false;
+       guessButton.disabled = false;
     });
 
 
@@ -40,13 +42,15 @@ document.addEventListener("DOMContentLoaded", function() {
         task.innerHTML = `<label>${guessNumber}</label>`;
         guessedNumber.appendChild(task);
         console.log(`guessNumber:${guessNumber} ~ ${randomNumber}`);
-        if (guessNumber >0 && guessNumber <100){
+        if (guessNumber >=1 && guessNumber <=100){
             if(guessNumber > randomNumber){
                 hintbox.textContent = "Too high!";
             }else if(guessNumber < randomNumber){
                 hintbox.textContent = "Too low!";
             }else if(guessNumber === randomNumber){
                 hintbox.textContent = "Bingo! Tap restart button to play again!";
+                guessInput.disabled = true;
+                guessButton.disabled = true;
             }else{
                 hintbox.textContent = "Error!";
             }
